@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Lumière Skincare</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Inter", "ui-sans-serif"], serif: ["Cormorant Garamond", "serif"] }, colors: { brand: { cream: "#F9F8F6", taupe: "#D9D7D2", grey: "#8E8E8E", ink: "#1A1A1A" } } } } };
+  </script>
+</head>
+<body class="min-h-screen bg-brand-cream text-brand-ink">
+  <header class="border-b border-brand-taupe/60"><div class="max-w-4xl mx-auto px-6 py-6 flex justify-between"><a href="./index.html" class="text-3xl font-serif italic font-semibold">Lumière</a><nav class="text-xs uppercase tracking-[0.15em] space-x-6"><a href="./shop.html">Shop</a><a href="./about.html">About</a><a href="./journal.html">Journal</a><a href="./contact.html">Contact</a></nav></div></header>
+  <main class="max-w-4xl mx-auto px-6 py-16">
+    <h1 class="text-5xl font-serif italic mb-4">Contact Us</h1>
+    <p class="text-brand-grey mb-8">Need help with your order or products? Send us a message.</p>
+    <form class="bg-white p-8 rounded-sm grid gap-5">
+      <input class="border border-brand-taupe px-4 py-3" placeholder="Full Name" type="text">
+      <input class="border border-brand-taupe px-4 py-3" placeholder="Email Address" type="email">
+      <textarea class="border border-brand-taupe px-4 py-3 min-h-32" placeholder="How can we help?"></textarea>
+      <button class="bg-brand-ink text-brand-cream py-3 uppercase text-xs tracking-widest">Send Message</button>
+    </form>
+  </main>
+</body>
+</html>

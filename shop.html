@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Lumière Skincare</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"], serif: ["Cormorant Garamond", "serif"] },
+          colors: { brand: { cream: "#F9F8F6", taupe: "#D9D7D2", grey: "#8E8E8E", ink: "#1A1A1A" } }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-brand-cream text-brand-ink">
+  <header class="border-b border-brand-taupe/60">
+    <div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+      <a href="./index.html" class="text-3xl font-serif italic font-semibold">Lumière</a>
+      <nav class="text-xs uppercase tracking-[0.15em] space-x-6">
+        <a href="./shop.html">Shop</a><a href="./about.html">About</a><a href="./journal.html">Journal</a><a href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-6 py-16">
+    <h1 class="text-5xl font-serif italic mb-4">Shop All</h1>
+    <p class="text-brand-grey mb-10">Explore our daily essentials designed for barrier-first skincare.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <article class="bg-white p-4 rounded-sm"><img class="w-full aspect-[4/5] object-cover mb-4 rounded-sm" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1200&auto=format&fit=crop" alt="Glazing Milk"><h2 class="uppercase text-sm tracking-widest">Glazing Milk</h2><p class="text-brand-grey text-sm">$29</p></article>
+      <article class="bg-white p-4 rounded-sm"><img class="w-full aspect-[4/5] object-cover mb-4 rounded-sm" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1200&auto=format&fit=crop" alt="Barrier Restore Cream"><h2 class="uppercase text-sm tracking-widest">Barrier Restore Cream</h2><p class="text-brand-grey text-sm">$32</p></article>
+      <article class="bg-white p-4 rounded-sm"><img class="w-full aspect-[4/5] object-cover mb-4 rounded-sm" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1200&auto=format&fit=crop" alt="Peptide Lip Treatment"><h2 class="uppercase text-sm tracking-widest">Peptide Lip Treatment</h2><p class="text-brand-grey text-sm">$16</p></article>
+      <article class="bg-white p-4 rounded-sm"><img class="w-full aspect-[4/5] object-cover mb-4 rounded-sm" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=1200&auto=format&fit=crop" alt="Pineapple Refresh"><h2 class="uppercase text-sm tracking-widest">Pineapple Refresh</h2><p class="text-brand-grey text-sm">$28</p></article>
+    </div>
+  </main>
+</body>
+</html>

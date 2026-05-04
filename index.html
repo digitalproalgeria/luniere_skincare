@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Skincare | Intentional Beauty</title>
+  <meta name="description" content="Minimalist essentials for maximal results. Focused on barrier health and a glazed finish.">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            serif: ["Cormorant Garamond", "serif"],
+          },
+          colors: {
+            brand: {
+              cream: '#F9F8F6',
+              taupe: '#D9D7D2',
+              grey: '#8E8E8E',
+              ink: '#1A1A1A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen flex flex-col pb-16 md:pb-0">
+
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="bg-brand-ink text-brand-cream py-2 overflow-hidden whitespace-nowrap text-[10px] uppercase tracking-[0.2em] font-medium">
+    <div class="animate-marquee inline-block">
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+    </div>
+    <!-- Duplicated for seamless marquee -->
+    <div class="animate-marquee inline-block">
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+      <span class="mx-8">Free shipping on orders over $50</span>
+      <span class="mx-8">New: The Glazing Milk is back in stock</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-8 left-0 right-0 z-50 transition-all duration-500 px-6 py-4 md:px-12 bg-transparent">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: Desktop Nav -->
+      <div class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-[0.15em] font-medium">
+        <a href="./shop.html" class="hover:opacity-50 transition-opacity">Shop</a>
+        <a href="./about.html" class="hover:opacity-50 transition-opacity">About</a>
+        <a href="./journal.html" class="hover:opacity-50 transition-opacity">Journal</a>
+      </div>
+
+      <!-- Center: Logo -->
+      <div class="flex-1 flex justify-center md:justify-center">
+        <a href="./index.html" class="text-2xl md:text-3xl font-serif tracking-tighter italic font-semibold">
+          Lumière
+        </a>
+      </div>
+
+      <!-- Right: Icons -->
+      <div class="flex items-center space-x-5">
+        <button class="hover:opacity-50 transition-opacity hidden md:block">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <button id="cart-button" class="relative hover:opacity-50 transition-opacity">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cart-count" class="hidden absolute -top-1 -right-1 bg-brand-ink text-brand-cream text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+        </button>
+        <button id="mobile-menu-toggle" class="md:hidden">
+          <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="hidden fixed inset-0 top-[92px] bg-brand-cream z-40 flex flex-col items-center justify-center space-y-8 text-xl uppercase tracking-widest font-light md:hidden">
+      <a href="./shop.html" class="mobile-link">Shop</a>
+      <a href="./about.html" class="mobile-link">About</a>
+      <a href="./journal.html" class="mobile-link">Journal</a>
+      <a href="./search.html" class="mobile-link">Search</a>
+    </div>
+  </nav>
+
+  <main class="flex-grow">
+    <!-- Hero -->
+    <section class="relative h-screen w-full overflow-hidden">
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=2070&auto=format&fit=crop"
+          alt="Skincare Hero"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/10"></div>
+      </div>
+      <div class="relative h-full flex flex-col items-center justify-center text-center px-6">
+        <div class="max-w-2xl opacity-0 translate-y-4 transition-all duration-1000 delay-500 ease-out" id="hero-content">
+          <h1 class="text-5xl md:text-8xl font-serif italic text-white mb-6 tracking-tight">
+            The Glow Routine
+          </h1>
+          <p class="text-white/90 text-sm md:text-base uppercase tracking-[0.2em] mb-10 font-light">
+            Minimalist essentials for maximal results.
+          </p>
+          <button class="bg-white text-brand-ink px-10 py-4 text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-brand-ink hover:text-white transition-colors duration-500 rounded-full">
+            Shop the Collection
+          </button>
+        </div>
+      </div>
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+        <div class="w-[1px] h-12 bg-white/50 animate-bounce"></div>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <h2 class="text-3xl md:text-5xl font-serif italic mb-4">The Essentials</h2>
+          <p class="text-brand-grey text-sm uppercase tracking-widest">Curated for your daily glow.</p>
+        </div>
+        <a href="./shop.html" class="text-[11px] uppercase tracking-widest font-semibold border-b border-brand-ink pb-1 hover:opacity-50 transition-opacity">
+          View All Products
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16" id="product-grid">
+        <!-- Products will be injected or kept static. Let's keep them static for SEO/Simplicity -->
+        
+        <!-- Product 1 -->
+        <div class="group cursor-pointer product-card" data-id="1" data-name="Glazing Milk" data-price="29" data-image="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1974&auto=format&fit=crop">
+          <div class="relative aspect-[4/5] overflow-hidden mb-6 rounded-sm glazed-effect bg-brand-taupe/20">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1974&auto=format&fit=crop" alt="Glazing Milk" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] uppercase tracking-widest font-bold">Best Seller</div>
+            <button class="add-to-cart absolute bottom-4 right-4 bg-white text-brand-ink p-3 rounded-full opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-brand-ink hover:text-white">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm uppercase tracking-widest font-medium mb-1">Glazing Milk</h3>
+              <p class="text-brand-grey text-xs italic font-serif">Skincare Staple</p>
+            </div>
+            <span class="text-sm font-medium">$29</span>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="group cursor-pointer product-card" data-id="2" data-name="Barrier Restore Cream" data-price="32" data-image="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1935&auto=format&fit=crop">
+          <div class="relative aspect-[4/5] overflow-hidden mb-6 rounded-sm glazed-effect bg-brand-taupe/20">
+            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1935&auto=format&fit=crop" alt="Barrier Restore Cream" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] uppercase tracking-widest font-bold">New</div>
+            <button class="add-to-cart absolute bottom-4 right-4 bg-white text-brand-ink p-3 rounded-full opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-brand-ink hover:text-white">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm uppercase tracking-widest font-medium mb-1">Barrier Restore Cream</h3>
+              <p class="text-brand-grey text-xs italic font-serif">Skincare Staple</p>
+            </div>
+            <span class="text-sm font-medium">$32</span>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="group cursor-pointer product-card" data-id="3" data-name="Peptide Lip Treatment" data-price="16" data-image="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto=format&fit=crop">
+          <div class="relative aspect-[4/5] overflow-hidden mb-6 rounded-sm glazed-effect bg-brand-taupe/20">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto=format&fit=crop" alt="Peptide Lip Treatment" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] uppercase tracking-widest font-bold">Limited Edition</div>
+            <button class="add-to-cart absolute bottom-4 right-4 bg-white text-brand-ink p-3 rounded-full opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-brand-ink hover:text-white">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm uppercase tracking-widest font-medium mb-1">Peptide Lip Treatment</h3>
+              <p class="text-brand-grey text-xs italic font-serif">Skincare Staple</p>
+            </div>
+            <span class="text-sm font-medium">$16</span>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="group cursor-pointer product-card" data-id="4" data-name="Pineapple Refresh" data-price="28" data-image="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=1200&auto=format&fit=crop">
+          <div class="relative aspect-[4/5] overflow-hidden mb-6 rounded-sm glazed-effect bg-brand-taupe/20">
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=1200&auto=format&fit=crop" alt="Pineapple Refresh" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] uppercase tracking-widest font-bold">Essential</div>
+            <button class="add-to-cart absolute bottom-4 right-4 bg-white text-brand-ink p-3 rounded-full opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-brand-ink hover:text-white">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm uppercase tracking-widest font-medium mb-1">Pineapple Refresh</h3>
+              <p class="text-brand-grey text-xs italic font-serif">Skincare Staple</p>
+            </div>
+            <span class="text-sm font-medium">$28</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial -->
+    <section class="py-24 bg-brand-taupe/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="scroll-reveal-left opacity-0 -translate-x-12 transition-all duration-1000">
+            <div class="relative aspect-[3/4] md:aspect-square overflow-hidden rounded-sm glazed-effect">
+              <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1000&auto=format&fit=crop" alt="Editorial Skincare" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-center scroll-reveal-right opacity-0 translate-x-12 transition-all duration-1000 delay-200">
+            <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-grey mb-6">Our Philosophy</span>
+            <h2 class="text-4xl md:text-6xl font-serif italic mb-8 leading-tight">
+              Skin that looks like skin, <br>
+              only better.
+            </h2>
+            <p class="text-brand-grey text-lg leading-relaxed mb-10 font-light">
+              We believe in the power of simplicity. Our formulas are intentionally crafted with high-performance ingredients that respect your skin's natural barrier. No fillers, no fluff—just the essentials for a healthy, glazed finish.
+            </p>
+            <div class="space-y-6">
+              <div class="flex items-center space-x-4 border-b border-brand-taupe pb-4">
+                <span class="text-2xl font-serif italic">01</span>
+                <span class="text-xs uppercase tracking-widest font-semibold">Dermatologist Tested</span>
+              </div>
+              <div class="flex items-center space-x-4 border-b border-brand-taupe pb-4">
+                <span class="text-2xl font-serif italic">02</span>
+                <span class="text-xs uppercase tracking-widest font-semibold">Vegan & Cruelty Free</span>
+              </div>
+              <div class="flex items-center space-x-4 border-b border-brand-taupe pb-4">
+                <span class="text-2xl font-serif italic">03</span>
+                <span class="text-xs uppercase tracking-widest font-semibold">Fragrance Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Texture Section -->
+    <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="aspect-square rounded-sm overflow-hidden glazed-effect">
+          <img src="https://images.unsplash.com/photo-1552046122-03184de85e08?q=80&w=1000&auto=format&fit=crop" alt="Texture 1" class="w-full h-full object-cover">
+        </div>
+        <div class="aspect-square rounded-sm overflow-hidden glazed-effect md:mt-12">
+          <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?q=80&w=1000&auto=format&fit=crop" alt="Texture 2" class="w-full h-full object-cover">
+        </div>
+        <div class="aspect-square rounded-sm overflow-hidden glazed-effect">
+          <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=1000&auto=format&fit=crop" alt="Texture 3" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-ink text-brand-cream py-24 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
+      <div class="space-y-8">
+        <a href="./index.html" class="text-3xl font-serif italic tracking-tighter font-semibold">
+          Lumière
+        </a>
+        <p class="text-brand-taupe/60 text-sm leading-relaxed font-light">
+          Intentional skincare essentials for every skin type. Focused on barrier health and a glazed finish.
+        </p>
+        <div class="flex space-x-6 text-[10px] uppercase tracking-widest">
+          <a href="https://instagram.com" class="hover:text-brand-taupe transition-colors">Instagram</a>
+          <a href="https://tiktok.com" class="hover:text-brand-taupe transition-colors">TikTok</a>
+          <a href="https://pinterest.com" class="hover:text-brand-taupe transition-colors">Pinterest</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-[10px] uppercase tracking-[0.3em] font-bold mb-8 text-brand-taupe/40">Shop</h4>
+        <ul class="space-y-4 text-sm font-light">
+          <li><a href="./shop.html" class="hover:text-brand-taupe transition-colors">All Products</a></li>
+          <li><a href="./shop.html" class="hover:text-brand-taupe transition-colors">The Sets</a></li>
+          <li><a href="./shop.html" class="hover:text-brand-taupe transition-colors">Best Sellers</a></li>
+          <li><a href="./shop.html" class="hover:text-brand-taupe transition-colors">New Arrivals</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[10px] uppercase tracking-[0.3em] font-bold mb-8 text-brand-taupe/40">Support</h4>
+        <ul class="space-y-4 text-sm font-light">
+          <li><a href="./help.html" class="hover:text-brand-taupe transition-colors">Help Center</a></li>
+          <li><a href="./shipping-returns.html" class="hover:text-brand-taupe transition-colors">Shipping & Returns</a></li>
+          <li><a href="./track-order.html" class="hover:text-brand-taupe transition-colors">Track Order</a></li>
+          <li><a href="./contact.html" class="hover:text-brand-taupe transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[10px] uppercase tracking-[0.3em] font-bold mb-8 text-brand-taupe/40">Newsletter</h4>
+        <p class="text-sm text-brand-taupe/60 mb-6 font-light">Join the Lumière list for early access and skin tips.</p>
+        <form class="relative">
+          <input type="email" placeholder="Email Address" class="w-full bg-transparent border-b border-brand-taupe/30 py-2 text-sm focus:outline-none focus:border-brand-taupe transition-colors">
+          <button class="absolute right-0 bottom-2 text-[10px] uppercase tracking-widest font-bold hover:text-brand-taupe transition-colors">
+            Join
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-brand-taupe/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-[10px] uppercase tracking-widest text-brand-taupe/40">
+      <p>© 2026 Lumière Skincare. All Rights Reserved.</p>
+      <div class="flex space-x-8">
+        <a href="./privacy.html" class="hover:text-brand-taupe transition-colors">Privacy Policy</a>
+        <a href="./terms.html" class="hover:text-brand-taupe transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Overlay -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-[60] transition-opacity duration-500 opacity-0"></div>
+  
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-cream z-[70] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
+    <!-- Header -->
+    <div class="p-6 border-b border-brand-taupe flex items-center justify-between">
+      <h2 class="text-sm uppercase tracking-[0.2em] font-bold">Your Bag (<span id="cart-drawer-count">0</span>)</h2>
+      <button id="close-cart" class="hover:opacity-50 transition-opacity">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Items Container -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-8">
+      <!-- Empty state -->
+      <div id="empty-cart" class="h-full flex flex-col items-center justify-center text-center space-y-4">
+        <p class="text-brand-grey font-serif italic text-lg">Your bag is empty</p>
+        <button id="start-shopping" class="text-[11px] uppercase tracking-widest font-bold border-b border-brand-ink pb-1">
+          Start Shopping
+        </button>
+      </div>
+      <!-- Items will be injected here -->
+    </div>
+
+    <!-- Footer -->
+    <div id="cart-footer" class="hidden p-6 border-t border-brand-taupe space-y-6">
+      <div class="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <p class="text-[10px] text-brand-grey text-center uppercase tracking-widest">
+        Shipping and taxes calculated at checkout.
+      </p>
+      <button class="w-full bg-brand-ink text-brand-cream py-4 rounded-full text-[11px] uppercase tracking-[0.2em] font-bold hover:opacity-90 transition-opacity">
+        Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-brand-cream/90 backdrop-blur-lg border-t border-brand-taupe px-6 py-3 z-50 flex justify-between items-center">
+    <a href="./index.html" class="flex flex-col items-center space-y-1 opacity-50 hover:opacity-100 transition-opacity">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[8px] uppercase tracking-widest font-bold">Home</span>
+    </a>
+    <a href="./search.html" class="flex flex-col items-center space-y-1 opacity-50 hover:opacity-100 transition-opacity">
+      <i data-lucide="search" class="w-5 h-5"></i>
+      <span class="text-[8px] uppercase tracking-widest font-bold">Search</span>
+    </a>
+    <button id="mobile-cart-button" class="flex flex-col items-center space-y-1 relative">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+      <span class="text-[8px] uppercase tracking-widest font-bold">Bag</span>
+      <span id="mobile-cart-count" class="hidden absolute -top-1 right-0 bg-brand-ink text-brand-cream text-[7px] w-3 h-3 rounded-full flex items-center justify-center font-bold">0</span>
+    </button>
+    <a href="./account.html" class="flex flex-col items-center space-y-1 opacity-50 hover:opacity-100 transition-opacity">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="text-[8px] uppercase tracking-widest font-bold">Account</span>
+    </a>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
